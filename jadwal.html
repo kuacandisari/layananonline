@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal &amp; Pengumuman Akad Nikah - KUA Kecamatan Candisari</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { kemenag: { 50: '#eefaf3', 500: '#006837', 700: '#004222', 900: '#002211' } }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <div class="max-w-3xl mx-auto min-h-screen bg-white shadow-lg flex flex-col">
+    <header class="bg-kemenag-900 text-white px-5 py-5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white p-1.5 shrink-0">
+          <img class="brand-logo w-full h-full object-contain" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png" alt="Logo">
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold">Pengumuman &amp; Jadwal Akad Nikah</h1>
+          <p class="text-xs text-emerald-200">KUA Kecamatan Candisari — Kota Semarang</p>
+        </div>
+      </div>
+      <a href="index.html" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold shrink-0">
+        <i class="fas fa-arrow-left mr-1"></i> Beranda
+      </a>
+    </header>
+
+    <main class="p-4 sm:p-6 space-y-4 flex-1">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <input type="text" id="filter-q" oninput="renderJadwal()" placeholder="Cari nama CPP / CPW..." class="px-3.5 py-2 text-xs border border-slate-300 rounded-xl">
+        <select id="filter-kel" onchange="renderJadwal()" class="px-3.5 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+          <option value="">Semua Kelurahan</option>
+          <option>Candi</option><option>Jatingaleh</option><option>Kaliwiru</option>
+          <option>Jomblang</option><option>Karanganyar Gunung</option><option>Tegalsari</option><option>Wonotingal</option>
+        </select>
+        <input type="date" id="filter-tgl" onchange="renderJadwal()" class="px-3.5 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+      </div>
+
+      <div id="jadwal-container" class="space-y-3">
+        <div class="text-center py-10 text-xs text-slate-400">Memuat daftar jadwal akad nikah...</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const GAS_API_URL = "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec";
+    const FALLBACK_LOGO = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png";
+    let allJadwal = [];
+
+    function applyGlobalBranding(rawLogoUrl) {
+      const clean = (rawLogoUrl || localStorage.getItem("kua_global_logo") || "").trim();
+      const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const finalUrl = (m && m[1]) ? "https://lh3.googleusercontent.com/d/" + m[1] : (clean || FALLBACK_LOGO);
+      if (clean) localStorage.setItem("kua_global_logo", finalUrl);
+      document.querySelectorAll("img.brand-logo").forEach(img => { img.src = finalUrl; });
+      const fav = document.getElementById("dynamic-favicon");
+      if (fav) fav.href = finalUrl;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderJadwal() {
+      const q = (document.getElementById("filter-q").value || "").toLowerCase();
+      const kel = document.getElementById("filter-kel").value;
+      const tgl = document.getElementById("filter-tgl").value;
+
+      const filtered = allJadwal.filter(j => {
+        const matchQ = `${j.cpp} ${j.cpw} ${j.lokasi}`.toLowerCase().includes(q);
+        const matchKel = !kel || j.kelurahan === kel;
+        const matchTgl = !tgl || j.rawDate === tgl;
+        return matchQ && matchKel && matchTgl;
+      });
+
+      const box = document.getElementById("jadwal-container");
+      if (filtered.length === 0) {
+        box.innerHTML = '<div class="p-8 text-center text-xs text-slate-400 border rounded-2xl">Tidak ada jadwal akad yang sesuai filter.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(j => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold text-kemenag-700">${escapeHtml(j.hariTanggal)} • ${escapeHtml(j.waktu)}</div>
+            <div class="text-sm font-extrabold text-slate-900 mt-0.5">${escapeHtml(j.cpp)} &amp; ${escapeHtml(j.cpw)}</div>
+            <div class="text-xs text-slate-600 mt-1"><i class="fas fa-map-marker-alt text-kemenag-500 mr-1"></i> ${escapeHtml(j.lokasi)} (Kel. ${escapeHtml(j.kelurahan)})</div>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold ${j.status === 'Selesai' ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-700'}">
+              ${escapeHtml(j.status)}
+            </span>
+            <div class="text-[11px] text-slate-400 mt-1">Penghulu: ${escapeHtml(j.penghulu)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function init() {
+      applyGlobalBranding();
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(res => {
+          if (res?.settings?.Logo_URL) applyGlobalBranding(res.settings.Logo_URL);
+          allJadwal = res?.semuaJadwal || [];
+          renderJadwal();
+        }).getPublicData();
+        return;
+      }
+      if (!GAS_API_URL || GAS_API_URL.includes("GANTI_DENGAN")) {
+        renderJadwal();
+        return;
+      }
+      try {
+        const res = await fetch(`${GAS_API_URL}?action=public`);
+        const json = await res.json();
+        if (json?.settings?.Logo_URL) applyGlobalBranding(json.settings.Logo_URL);
+        allJadwal = json?.semuaJadwal || [];
+        renderJadwal();
+      } catch (e) {
+        renderJadwal();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
