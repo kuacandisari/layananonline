@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permohonan Layanan Online - KUA Kecamatan Candisari</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { kemenag: { 50: '#eefaf3', 500: '#006837', 700: '#004222', 900: '#002211' } } } }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <div class="max-w-lg mx-auto min-h-screen bg-white shadow-lg flex flex-col">
+    <header class="bg-kemenag-900 text-white px-5 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white p-1.5 shrink-0">
+          <img class="brand-logo w-full h-full object-contain" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png" alt="Logo">
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold">Form Permohonan Layanan Online</h1>
+          <p class="text-[11px] text-emerald-200">KUA Kecamatan Candisari</p>
+        </div>
+      </div>
+      <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">Kembali</a>
+    </header>
+
+    <main class="p-5 flex-1">
+      <form id="permohonan-form" class="space-y-3.5 text-xs">
+        <div>
+          <label class="font-bold block mb-1">Jenis Layanan yang Diajukan *</label>
+          <select id="p-jenisLayanan" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl bg-white">
+            <option value="Rekomendasi Numpang Nikah">Rekomendasi Numpang Nikah</option>
+            <option value="Duplikat Buku Nikah">Duplikat Buku Nikah (Rusak/Hilang)</option>
+            <option value="Legalisir Kutipan Akta Nikah">Legalisir Kutipan Akta Nikah</option>
+            <option value="Konsultasi Wakaf / AIW">Konsultasi Wakaf / AIW</option>
+            <option value="Pendaftaran Ikrar Muallaf">Pendaftaran Ikrar Muallaf</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Nama Lengkap Pemohon *</label>
+          <input type="text" id="p-namaPemohon" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold block mb-1">NIK Pemohon (16 Digit) *</label>
+            <input type="text" id="p-nik" required maxlength="16" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="font-bold block mb-1">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="p-noWa" required placeholder="0812..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold block mb-1">Kelurahan Asal *</label>
+            <select id="p-kelurahan" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl bg-white">
+              <option>Candi</option><option>Jatingaleh</option><option>Kaliwiru</option>
+              <option>Jomblang</option><option>Karanganyar Gunung</option><option>Tegalsari</option><option>Wonotingal</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold block mb-1">Email (Opsional)</label>
+            <input type="email" id="p-email" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl">
+          </div>
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Keterangan / Rincian Permohonan *</label>
+          <textarea id="p-rincian" rows="3" required placeholder="Tuliskan KUA tujuan, nama calon pasangan, atau kebutuhan berkas..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl"></textarea>
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Unggah Berkas Persyaratan (KTP, KK, Pengantar Kelurahan - JPG/PNG/PDF)</label>
+          <input type="file" id="p-files" multiple accept="image/*,application/pdf" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-slate-50">
+          <p class="text-[11px] text-slate-400 mt-1">Gambar otomatis dikompresi agar hemat kuota dan cepat terkirim.</p>
+        </div>
+        <button type="submit" id="btn-submit-permohonan" class="w-full py-3 rounded-xl bg-kemenag-500 hover:bg-kemenag-600 text-white font-bold text-sm shadow">
+          Kirim Permohonan Layanan
+        </button>
+      </form>
+
+      <div id="permohonan-success" class="hidden mt-4 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
+        <i class="fas fa-check-circle text-3xl text-emerald-600"></i>
+        <h2 class="text-sm font-extrabold text-emerald-950">Permohonan Berhasil Dikirim</h2>
+        <p class="text-xs text-emerald-800">Nomor Tiket Anda: <strong id="res-tiket">-</strong></p>
+        <p class="text-[11px] text-slate-600">Petugas KUA Kecamatan Candisari akan memverifikasi berkas Anda dan menghubungi melalui WhatsApp.</p>
+        <a href="index.html" class="inline-block mt-2 px-4 py-2 rounded-xl bg-kemenag-500 text-white text-xs font-bold">Kembali ke Microsite</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const GAS_API_URL = "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec";
+    const FALLBACK_LOGO = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png";
+
+    function applyGlobalBranding(rawLogoUrl) {
+      const clean = (rawLogoUrl || localStorage.getItem("kua_global_logo") || "").trim();
+      const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const finalUrl = (m && m[1]) ? "https://lh3.googleusercontent.com/d/" + m[1] : (clean || FALLBACK_LOGO);
+      if (clean) localStorage.setItem("kua_global_logo", finalUrl);
+      document.querySelectorAll("img.brand-logo").forEach(img => { img.src = finalUrl; });
+      const fav = document.getElementById("dynamic-favicon");
+      if (fav) fav.href = finalUrl;
+    }
+
+    async function compressFile(file) {
+      if (file.type.startsWith("image/")) {
+        return new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              const maxW = 1280;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              canvas.width = img.width * scale;
+              canvas.height = img.height * scale;
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+              resolve({ name: file.name.replace(/\.[^.]+$/, ".jpg"), mimeType: "image/jpeg", base64: dataUrl.split(",")[1] });
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = ev => resolve({ name: file.name, mimeType: file.type, base64: ev.target.result.split(",")[1] });
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("permohonan-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-submit-permohonan");
+      btn.disabled = true;
+      btn.textContent = "Mengunggah berkas & mengirim...";
+
+      const fileInput = document.getElementById("p-files");
+      const files = [];
+      for (const f of fileInput.files) {
+        files.push(await compressFile(f));
+      }
+
+      const payload = {
+        action: "submit_permohonan",
+        jenisLayanan: document.getElementById("p-jenisLayanan").value,
+        namaPemohon: document.getElementById("p-namaPemohon").value.trim(),
+        nik: document.getElementById("p-nik").value.trim(),
+        noWa: document.getElementById("p-noWa").value.trim(),
+        kelurahan: document.getElementById("p-kelurahan").value,
+        email: document.getElementById("p-email").value.trim(),
+        rincian: document.getElementById("p-rincian").value.trim(),
+        files
+      };
+
+      try {
+        let resJson = { status: "success", noTiket: "REQ-PREVIEW-" + Date.now() };
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          resJson = await new Promise(r => google.script.run.withSuccessHandler(r).submitPermohonanPublik(payload));
+        } else if (GAS_API_URL && !GAS_API_URL.includes("GANTI_DENGAN")) {
+          const resp = await fetch(GAS_API_URL, { method: "POST", body: JSON.stringify(payload) });
+          resJson = await resp.json();
+        }
+        document.getElementById("permohonan-form").classList.add("hidden");
+        document.getElementById("res-tiket").textContent = resJson.noTiket || "-";
+        document.getElementById("permohonan-success").classList.remove("hidden");
+      } catch (err) {
+        alert("Gagal mengirim permohonan: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "Kirim Permohonan Layanan";
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => applyGlobalBranding());
+  </script>
+</body>
+</html>

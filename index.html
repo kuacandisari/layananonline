@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Layanan Digital Resmi - KUA Kecamatan Candisari</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kemenag: { 50: '#eefaf3', 100: '#d5f2e1', 500: '#006837', 600: '#00562d', 700: '#004222', 900: '#002211' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <div class="max-w-md mx-auto min-h-screen bg-white shadow-xl flex flex-col">
+    <!-- HEADER -->
+    <header class="bg-gradient-to-br from-kemenag-900 via-kemenag-700 to-emerald-700 text-white px-5 pt-6 pb-7 rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between mb-4">
+        <span id="office-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 border border-white/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Memeriksa Jam Layanan...
+        </span>
+        <div class="flex items-center gap-2 text-xs">
+          <a href="https://maps.google.com/?q=KUA+Kecamatan+Candisari+Semarang" target="_blank" rel="noopener" title="Lokasi Kantor" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fas fa-location-dot"></i></a>
+          <a href="https://www.instagram.com/kua.candisari" target="_blank" rel="noopener" title="Instagram" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" title="TikTok" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5">
+        <div class="w-16 h-16 rounded-2xl bg-white p-2 shadow-lg shrink-0 flex items-center justify-center">
+          <img class="brand-logo w-full h-full object-contain" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png" alt="Logo Instansi">
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-emerald-200 font-bold">Kementerian Agama RI</p>
+          <h1 id="instansi-title" class="text-lg font-extrabold leading-tight">KUA Kecamatan Candisari</h1>
+          <p id="instansi-address" class="text-[11px] text-emerald-100/90 mt-0.5">Jl. Teuku Umar No. 02, Kel. Jatingaleh, Kota Semarang</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 space-y-4 flex-1">
+      <!-- INFO BANNER -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex gap-3 items-start">
+        <i class="fas fa-bullhorn text-amber-600 mt-0.5"></i>
+        <p id="info-banner-text" class="text-xs text-amber-950 leading-relaxed">
+          Pendaftaran nikah minimal <strong>10 hari kerja</strong> sebelum akad. Nikah di kantor pada jam kerja <strong>Rp 0 (Gratis)</strong>.
+        </p>
+      </div>
+
+      <!-- WIDGET JADWAL AKAD TERDEKAT -->
+      <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xs font-extrabold uppercase tracking-wide text-slate-800">Jadwal Akad Terdekat</h2>
+            <p class="text-[11px] text-slate-500">Sinkron otomatis dengan Register KUA</p>
+          </div>
+          <a href="jadwal.html" class="px-3 py-1.5 rounded-xl bg-kemenag-500 hover:bg-kemenag-600 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-sm">
+            Semua Jadwal <i class="fas fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+        <div id="jadwal-terdekat-list" class="space-y-2">
+          <div class="text-xs text-slate-400 text-center py-4">Memuat jadwal akad...</div>
+        </div>
+      </section>
+
+      <!-- TRANSPARANSI LAYANAN NIKAH (TANPA PNBP) -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="bg-kemenag-50 border border-kemenag-100 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] font-bold text-kemenag-700">Total Nikah Tahun Ini</div>
+          <div id="stat-tahunan" class="text-2xl font-extrabold text-kemenag-900 mt-0.5">-</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] font-bold text-emerald-700">Nikah Bulan Berjalan</div>
+          <div id="stat-bulanan" class="text-2xl font-extrabold text-emerald-900 mt-0.5">-</div>
+        </div>
+      </section>
+
+      <!-- DAFTAR TOMBOL LAYANAN DINAMIS -->
+      <section class="space-y-2.5">
+        <h2 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 px-1">Direktori Layanan Masyarakat</h2>
+        <div id="microsite-links-container" class="space-y-2.5"></div>
+      </section>
+
+      <!-- KARTU EVALUASI PUBLIK (TERPISAH) -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
+        <div class="text-xs font-extrabold text-slate-800">Indeks Kepuasan Masyarakat &amp; Ulasan</div>
+        <p class="text-[11px] text-slate-500">Bantu kami meningkatkan kualitas pelayanan KUA Kecamatan Candisari.</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="https://maps.google.com/?q=KUA+Kecamatan+Candisari+Semarang" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold text-center">
+            <i class="fas fa-star mr-1"></i> Ulasan Google
+          </a>
+          <a href="permohonan.html" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold text-center">
+            <i class="fas fa-file-signature mr-1"></i> Ajukan Layanan
+          </a>
+        </div>
+      </section>
+
+      <!-- ACCORDION INFORMASI -->
+      <section class="space-y-2 pt-1">
+        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+          <summary class="font-bold cursor-pointer text-slate-800">Jam Operasional Pelayanan</summary>
+          <p class="mt-2 text-slate-600 leading-relaxed">Senin – Kamis: 07.30 – 16.00 WIB<br>Jumat: 07.30 – 16.30 WIB<br>Sabtu, Minggu &amp; Libur Nasional: Tutup (Kecuali pelaksanaan akad nikah terjadwal).</p>
+        </details>
+        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+          <summary class="font-bold cursor-pointer text-slate-800">Ketentuan Biaya Pencatatan Nikah</summary>
+          <p class="mt-2 text-slate-600 leading-relaxed"><strong>Rp 0 (Gratis)</strong> apabila akad dilaksanakan di Balai Nikah KUA pada hari dan jam kerja. <strong>Rp 600.000 (PNBP)</strong> disetor langsung ke kas negara via bank/pos apabila akad di luar kantor atau di luar jam kerja.</p>
+        </details>
+        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+          <summary class="font-bold cursor-pointer text-slate-800">Wilayah Kerja (7 Kelurahan)</summary>
+          <p class="mt-2 text-slate-600">Candi, Jatingaleh, Kaliwiru, Jomblang, Karanganyar Gunung, Tegalsari, dan Wonotingal.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="p-4 text-center text-[11px] text-slate-400 border-t">
+      &copy; 2026 Kantor Urusan Agama Kecamatan Candisari — Kota Semarang
+    </footer>
+  </div>
+
+  <script>
+    // Ganti dengan URL Deployment Web App (/exec) Google Apps Script Anda
+    const GAS_API_URL = "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec";
+    const FALLBACK_LOGO = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png";
+
+    const DEFAULT_MICROSITE_LINKS = [
+      { judul: "Daftar Nikah Online (SIMKAH)", subjudul: "Portal resmi Kementerian Agama RI", ikon: "fa-ring", url: "https://simkah4.kemenag.go.id/" },
+      { judul: "Form Permohonan Layanan Online", subjudul: "Rekomendasi nikah, duplikat, & legalisir", ikon: "fa-file-signature", url: "permohonan.html" },
+      { judul: "Konsultasi WhatsApp Petugas", subjudul: "Layanan informasi cepat jam kerja", ikon: "fab fa-whatsapp", url: "https://wa.me/6282221280538" },
+      { judul: "Unduh Formulir & Blangko Nikah", subjudul: "Model N1 - N6 & surat pernyataan", ikon: "fa-folder-open", url: "https://drive.google.com/" },
+      { judul: "Layanan Kemasjidan (SIMAS)", subjudul: "ID Masjid/Musholla & Kalibrasi Kiblat", ikon: "fa-mosque", url: "https://simas.kemenag.go.id/" },
+      { judul: "Pelayanan Wakaf (SIWAK)", subjudul: "Konsultasi AIW / APAIW & Nazhir", ikon: "fa-hand-holding-heart", url: "https://siwak.kemenag.go.id/" },
+      { judul: "Sertifikasi Halal (SIHALAL)", subjudul: "Pendampingan PPH & UMK Gratis", ikon: "fa-certificate", url: "https://ptsp.halal.go.id/" }
+    ];
+
+    function normalizeClientLogoUrl(url) {
+      const clean = (url || "").trim();
+      const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return (m && m[1]) ? "https://lh3.googleusercontent.com/d/" + m[1] : (clean || FALLBACK_LOGO);
+    }
+
+    function applyGlobalBranding(rawLogoUrl) {
+      const clean = (rawLogoUrl || localStorage.getItem("kua_global_logo") || "").trim();
+      const finalUrl = normalizeClientLogoUrl(clean);
+      if (clean) localStorage.setItem("kua_global_logo", finalUrl);
+
+      document.querySelectorAll("img.brand-logo").forEach(img => {
+        img.onerror = function () { this.onerror = null; this.src = FALLBACK_LOGO; };
+        img.src = finalUrl;
+      });
+      const fav = document.getElementById("dynamic-favicon");
+      if (fav) fav.href = finalUrl;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function updateOfficeStatus() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Min, 5=Jum, 6=Sab
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const badge = document.getElementById("office-status-badge");
+      let isOpen = false;
+      if (day >= 1 && day <= 4) isOpen = mins >= 450 && mins <= 960; // 07.30 - 16.00
+      if (day === 5) isOpen = mins >= 450 && mins <= 990; // 07.30 - 16.30
+      badge.innerHTML = isOpen
+        ? '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Sedang Buka (Jam Layanan)'
+        : '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Di Luar Jam Kerja Kantor';
+    }
+
+    function resolveLinkAttributes(url) {
+      const clean = (url || "#").trim();
+      const isInternal = clean === "jadwal.html" || clean === "permohonan.html" || clean.startsWith("?");
+      return isInternal
+        ? `href="${escapeHtml(clean)}"`
+        : `href="${escapeHtml(clean)}" target="_blank" rel="noopener noreferrer"`;
+    }
+
+    function renderLinks(links) {
+      const list = (Array.isArray(links) && links.length > 0) ? links : DEFAULT_MICROSITE_LINKS;
+      const container = document.getElementById("microsite-links-container");
+      container.innerHTML = list.map(item => {
+        const obj = Array.isArray(item)
+          ? { judul: item[2], subjudul: item[3], ikon: item[4], url: item[5] }
+          : item;
+        const iconClass = (obj.ikon || "fa-link").startsWith("fa") ? obj.ikon : `fas ${obj.ikon}`;
+        const rawIcon = iconClass.includes("fa-") && !iconClass.startsWith("fas ") && !iconClass.startsWith("fab ")
+          ? `fas ${iconClass}`
+          : iconClass;
+        return `
+          <a ${resolveLinkAttributes(obj.url)} class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-kemenag-500 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-kemenag-50 text-kemenag-600 group-hover:bg-kemenag-500 group-hover:text-white flex items-center justify-center shrink-0 transition">
+              <i class="${escapeHtml(rawIcon)} text-base"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(obj.judul)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(obj.subjudul || "")}</div>
+            </div>
+            <i class="fas fa-chevron-right text-slate-300 group-hover:text-kemenag-600 text-xs"></i>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function renderJadwalTerdekat(list) {
+      const container = document.getElementById("jadwal-terdekat-list");
+      if (!Array.isArray(list) || list.length === 0) {
+        container.innerHTML = '<div class="text-xs text-slate-500 bg-white p-3 rounded-xl border text-center">Belum ada jadwal akad terdekat yang dipublikasikan.</div>';
+        return;
+      }
+      container.innerHTML = list.map(j => `
+        <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(j.cpp)} &amp; ${escapeHtml(j.cpw)}</div>
+            <div class="text-[11px] text-slate-600">${escapeHtml(j.hariTanggal)} • ${escapeHtml(j.waktu)}</div>
+            <div class="text-[10px] text-slate-400 truncate">${escapeHtml(j.lokasi)} (Kel. ${escapeHtml(j.kelurahan)})</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold shrink-0">${escapeHtml(j.status || "Terjadwal")}</span>
+        </div>
+      `).join("");
+    }
+
+    function applyPublicPayload(data) {
+      if (!data) return;
+      if (data.settings?.Logo_URL) applyGlobalBranding(data.settings.Logo_URL);
+      if (data.settings?.Nama_Instansi) document.getElementById("instansi-title").textContent = data.settings.Nama_Instansi;
+      if (data.settings?.Alamat_Kantor) document.getElementById("instansi-address").textContent = data.settings.Alamat_Kantor;
+      if (data.infoBanner) document.getElementById("info-banner-text").innerHTML = data.infoBanner;
+      document.getElementById("stat-tahunan").textContent = data.nikahTahunan ?? "0";
+      document.getElementById("stat-bulanan").textContent = data.nikahBulanan ?? "0";
+      renderJadwalTerdekat(data.jadwalTerdekat || []);
+      renderLinks(data.links || DEFAULT_MICROSITE_LINKS);
+    }
+
+    async function loadPublicData() {
+      renderLinks(DEFAULT_MICROSITE_LINKS);
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(applyPublicPayload).getPublicData();
+        return;
+      }
+      if (!GAS_API_URL || GAS_API_URL.includes("GANTI_DENGAN")) {
+        renderJadwalTerdekat([]);
+        return;
+      }
+      try {
+        const res = await fetch(`${GAS_API_URL}?action=public`);
+        const json = await res.json();
+        applyPublicPayload(json);
+      } catch (err) {
+        renderJadwalTerdekat([]);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyGlobalBranding();
+      updateOfficeStatus();
+      loadPublicData();
+    });
+  </script>
+</body>
+</html>
